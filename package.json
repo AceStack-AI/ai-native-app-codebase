@@ -1,0 +1,14 @@
+{
+  "name": "ai-native-app-codebase",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/cli/start.mjs",
+    "ci": "node src/ci/check.mjs",
+    "test": "node --test test/smoke.test.mjs test/public.test.mjs"
+  }
+}
