@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { selectChecks } from '../src/ci/map.mjs';
-import { startForRequest } from './helpers.mjs';
+import { openBoard } from '../src/startup/app.mjs';
 
-test('the affected integration check catches and rejects a stale acknowledgement',async context=>{
-    const checks=selectChecks(['src/app/notices.mjs']);
-    assert.ok(checks.includes('test/ack-revision.test.mjs'));
-    const request=await startForRequest(context);
-    assert.equal((await request('/notices/restock/ack',2)).status,409);
+test('an ephemeral listening port is reported accurately',async context=>{
+    const board=await openBoard({port:0});
+    context.after(()=>new Promise(resolve=>board.listener.close(resolve)));
+    assert.ok(board.port > 0);
+    assert.equal(board.port,board.listener.address().port);
+    assert.equal((await fetch(board.health)).status,200);
 });

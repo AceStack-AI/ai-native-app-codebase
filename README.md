@@ -15,6 +15,6 @@ The notifier contract lives in `src/app/` and `src/domain/`. The HTTP boundary i
 
 Open the pinned brief in [AceStack AI](https://acestack.ai/repository-interview). Preserve legacy worklist reads while changing the selected scenario. Explain the red-to-green evidence and the boundary cases you checked.
 
-## Challenge · Make CI exercise the changed notice contract
+## Challenge · Load configuration before exposing the notice board
 
-A stale acknowledgement currently marks a revised notice as seen. CI reports green for changes to the notice service because it runs only unrelated smoke cases. Enforce the current revision at the API boundary, wire the existing regression case into change selection, and distinguish a zero-test or blocked run from passing tests. Preserve the ordinary notice view and show evidence from the actual selected suite.
+A process can listen before it has read its configuration. With port zero, the address report tells clients to connect to port zero even though the operating system chose another port. Read and validate configuration before binding, report the bound port, and preserve an explicit readiness state during service initialization. Close a failed listener and keep instances independent.
